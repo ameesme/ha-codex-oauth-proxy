@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.4] - 2026-12-11
+
+### Added
+
+- `/v1/chat/completions` passes `prompt_cache_key` on to Codex, so clients that send one
+  can reuse cached input. `openai-oauth` dropped the field.
+
 ## [0.1.3] - 2026-09-28
 
 ### Added

@@ -49,6 +49,8 @@ Pinned to `2.0.0` via a Dockerfile `ARG`. Re-verify these if bumping — they ar
 - **The auth file is rewritten on every refresh** (`@openai-oauth/local/dist/auth-file.js`,
   `loadAuthTokens`), and OpenAI rotates refresh tokens. This is the entire reason `seed-auth.sh`
   hashes the option instead of seeding unconditionally. `/data/auth.json` is the source of truth.
+- **Chat completions drop `prompt_cache_key`.** The Dockerfile patches it into the provider options
+  with `sed`, and fails the build when the patch no longer matches.
 - **Codex client version has a baked-in fallback.** `DEFAULT_CODEX_CLIENT_VERSION = "0.144.1"` in
   `@openai-oauth/core/dist/models.js`. An unreachable npm registry is not fatal, so the
   `codex_version` option is a nicety rather than a requirement.

@@ -94,6 +94,12 @@ Practical consequence: **you can clear `auth_json` after the first successful st
 re-seed (for example after signing in again), paste the new `auth.json` — the changed hash triggers
 the overwrite.
 
+## Prompt caching
+
+Send a stable `prompt_cache_key` per conversation, so Codex can reuse the input it already
+processed. [Pi](https://github.com/earendil-works/pi) only sends one to custom endpoints with
+`PI_CACHE_RETENTION=long` in its environment.
+
 ## Wiring hermes-agent
 
 In the hermes add-on's `~/.hermes/.env`:
