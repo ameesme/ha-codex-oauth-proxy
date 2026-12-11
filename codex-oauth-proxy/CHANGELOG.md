@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.5] - 2026-12-11
+
+### Fixed
+
+- Requests with a `prompt_cache_key` also send it to Codex as `session-id` and
+  `x-client-request-id`, like Pi's own Codex client. With the key alone, most test requests
+  still missed the cache.
+
 ## [0.1.4] - 2026-12-11
 
 ### Added

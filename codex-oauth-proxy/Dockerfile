@@ -35,6 +35,9 @@ RUN mkdir -p /opt/codex-oauth-proxy \
     && sed -i -E 's/parallelToolCalls: (request|body)\.parallel_tool_calls,/& promptCacheKey: \1.prompt_cache_key,/' \
         openai-oauth/dist/chunk-*.js \
     && [ "$(cat openai-oauth/dist/chunk-*.js | grep -c promptCacheKey)" = 2 ] \
+    && sed -i -E 's/^ *const response = await fetch\(target\.toString\(\), \{/const key = preparedBody.requestBody?.prompt_cache_key; if (key) for (const name of ["session-id", "x-client-request-id"]) headers.set(name, key);\n&/' \
+        @openai-oauth/core/dist/runtime.js \
+    && [ "$(grep -c '"session-id"' @openai-oauth/core/dist/runtime.js)" = 1 ] \
     && find . \( -name '*.map' -o -name '*.d.ts' -o -name '*.d.mts' -o -name '*.d.cts' \) -delete
 
 COPY rootfs /
