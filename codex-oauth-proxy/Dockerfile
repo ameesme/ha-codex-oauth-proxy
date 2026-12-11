@@ -32,6 +32,9 @@ RUN mkdir -p /opt/codex-oauth-proxy \
     && rm -rf /root/.npm \
     && cd /opt/codex-oauth-proxy/node_modules \
     && rm -rf yargs yargs-parser openai-oauth/dist/cli.js \
+    && sed -i -E 's/parallelToolCalls: (request|body)\.parallel_tool_calls,/& promptCacheKey: \1.prompt_cache_key,/' \
+        openai-oauth/dist/chunk-*.js \
+    && [ "$(cat openai-oauth/dist/chunk-*.js | grep -c promptCacheKey)" = 2 ] \
     && find . \( -name '*.map' -o -name '*.d.ts' -o -name '*.d.mts' -o -name '*.d.cts' \) -delete
 
 COPY rootfs /
